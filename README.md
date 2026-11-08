@@ -65,9 +65,10 @@ The project combines **Deep Learning**, **Computer Vision**, a high-performance 
 ## Frontend
 
 - Lovable.dev (AI Frontend Generation & Prototyping)
-- React 18 / Vite
+- React 19 / Vite
 - TypeScript
-- Tailwind CSS / Radix UI
+- TanStack Router & TanStack Start
+- Tailwind CSS v4 / Radix UI
 - Lucide React
 - Recharts (Interactive Clinical Charts)
 
@@ -133,11 +134,11 @@ COVID_XRAY_PROJECT/
 ├── app/
 │   └── main.py                     # FastAPI REST API Application
 │
-├── frontend/                       # React 18 + TypeScript + Vite UI
+├── frontend/                       # React 19 + TypeScript + Vite + TanStack UI
 │   ├── src/
-│   │   ├── components/             # Reusable UI components
-│   │   ├── pages/                  # Dashboard, Analysis, Insights, History
-│   │   ├── services/               # API clients (predict, health, evaluation)
+│   │   ├── components/             # Reusable UI components (analysis, dashboard, layout, ui)
+│   │   ├── routes/                 # TanStack file-based routes (dashboard, analyze, model-insights, history, about)
+│   │   ├── services/               # API clients (predict, health, evaluation, comparison, report)
 │   │   └── types/                  # TypeScript interface contracts
 │   ├── package.json
 │   └── vite.config.ts
@@ -145,30 +146,40 @@ COVID_XRAY_PROJECT/
 ├── dataset/
 │
 ├── models/
-│   └── ResNet50_final.keras        # Trained weights
+│   └── ResNet50_final.keras        # Trained ResNet50 weights
 │
 ├── notebooks/
 │   ├── 01_preprocessing.ipynb
 │   ├── 02_dataset_analysis.ipynb
-│   ├── 03_training_ResNet50.ipynb
-│   ├── 04_fine_tuning.ipynb
-│   └── 05_evaluation.ipynb
+│   ├── 03_training.ipynb
+│   ├── 04_finetuning.ipynb
+│   ├── 05_evaluation.ipynb
+│   └── 06_gradcam.ipynb
 │
 ├── model_comparison/
+│   ├── 07_model_comparison_DenseNet121.ipynb
+│   ├── 07_model_comparison_EfficientNetB0.ipynb
+│   ├── 07_model_comparison_MobileNetV2.ipynb
+│   ├── 07_model_comparison_ResNet50.ipynb
+│   ├── 07_model_comparison_Xception.ipynb
 │   └── model_comparison_summary.csv
 │
 ├── reports/
 │   ├── classification_report.txt
 │   ├── confusion_matrix.png
+│   ├── roc_curve.png
+│   ├── confidence_histogram.png
 │   └── dataset_statistics.csv
 │
 ├── utils/
-│   ├── preprocessing.py            # Image preprocessing pipeline
+│   ├── preprocessing.py            # Image preprocessing pipeline (ResNet50 zero-centering)
 │   ├── predict.py                  # Singleton inference engine
 │   ├── gradcam.py                  # Grad-CAM explainability generator
-│   └── report_generator.py         # ReportLab PDF report generator
+│   └── report_generator.py         # ReportLab clinical PDF report generator
 │
-├── requirements.txt
+├── acknowledge.txt                 # Attributions & third-party acknowledgements
+├── LICENSE                         # MIT License
+├── requirements.txt                # Python backend dependencies
 └── README.md
 ```
 
@@ -268,17 +279,18 @@ Training deep CNNs on Google Colab Free Tier and a local laptop with limited com
 
 ---
 
-## 3. Designing a Production-Ready AI Application
+## 3. Designing a High-Performance Full-Stack AI System
 
 **Challenge**
 
-Creating an interface that is intuitive for non-technical users while keeping inference fast.
+Creating an interface that is responsive, intuitive for non-technical clinicians, and capable of sub-second inference alongside Grad-CAM generation and PDF export.
 
 **Solution**
 
-- Built a modular Streamlit application.
-- Cached the model using `st.cache_resource`.
-- Separated preprocessing, prediction, and report generation into reusable utility modules.
+- Migrated from a monolithic Streamlit UI to a decoupled **FastAPI backend** + **React 19 / TypeScript / TanStack** frontend.
+- Implemented an in-memory singleton cache for the fine-tuned ResNet50 model to eliminate cold-start latency on inference requests.
+- Integrated asynchronous endpoints for multi-part file uploads, real-time Grad-CAM heatmaps, model benchmarks, and dynamic ReportLab PDF clinical report generation.
+- Designed a dark/light mode clinical dashboard with interactive analytics powered by Recharts and Tailwind CSS.
 
 ---
 
