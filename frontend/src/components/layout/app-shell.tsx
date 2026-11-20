@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Link, useRouterState } from '@tanstack/react-router';
 import {
   Activity,
@@ -6,6 +6,7 @@ import {
   ScanLine,
   ChartNoAxesCombined,
   BookOpen,
+  Settings,
   PanelLeftClose,
   PanelLeftOpen,
   ChevronRight,
@@ -13,43 +14,33 @@ import {
   Menu,
   Sun,
   Moon,
+  Laptop,
 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { BackendStatus } from '@/components/shared/common';
+import { useSettings } from '@/hooks/useSettings';
 
 const navigation = [
   { to: '/dashboard', label: 'Overview', icon: LayoutDashboard },
   { to: '/analyze', label: 'Analyze X-Ray', icon: ScanLine },
   { to: '/model-insights', label: 'Model Insights', icon: ChartNoAxesCombined },
   { to: '/about', label: 'About the Project', icon: BookOpen },
+  { to: '/settings', label: 'Settings', icon: Settings },
 ] as const;
 
 export function AppShell({ children }: { children: ReactNode }) {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [isDark, setIsDark] = useState<boolean>(() => {
-    if (typeof window === 'undefined') return false;
-    const saved = localStorage.getItem('theme');
-    if (saved === 'dark') return true;
-    if (saved === 'light') return false;
-    return window.matchMedia('(prefers-color-scheme: dark)').matches;
-  });
 
-  useEffect(() => {
-    const root = document.documentElement;
-    if (isDark) {
-      root.classList.add('dark');
-      localStorage.setItem('theme', 'dark');
-    } else {
-      root.classList.remove('dark');
-      localStorage.setItem('theme', 'light');
-    }
-  }, [isDark]);
+  const { settings, updateSetting, effectiveTheme, notify } = useSettings();
 
-  const toggleTheme = () => {
-    setIsDark(prev => !prev);
+  const cycleTheme = () => {
+    const nextTheme =
+      settings.theme === 'light' ? 'dark' : settings.theme === 'dark' ? 'system' : 'light';
+    updateSetting('theme', nextTheme);
+    notify.success('Theme preference changed', `Mode switched to ${nextTheme}.`);
   };
 
   const pathname = useRouterState({ select: state => state.location.pathname });
@@ -143,20 +134,40 @@ export function AppShell({ children }: { children: ReactNode }) {
             <div className="topbar-right">
               <BackendStatus />
 
-              {/* Theme Toggle Button */}
+              {/* Theme Toggle Button Cycling light -> dark -> system */}
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Button
                     variant="ghost"
                     size="icon"
-                    onClick={toggleTheme}
-                    aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-                    title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+                    onClick={cycleTheme}
+                    aria-label={`Theme: ${settings.theme} (effective: ${effectiveTheme}). Click to cycle.`}
+                    title={`Theme: ${settings.theme}. Click to change.`}
                   >
-                    {isDark ? <Sun size={17} className="text-ai" /> : <Moon size={17} />}
+                    {settings.theme === 'system' ? (
+                      <Laptop size={17} className="text-ai" />
+                    ) : effectiveTheme === 'dark' ? (
+                      <Sun size={17} className="text-ai" />
+                    ) : (
+                      <Moon size={17} />
+                    )}
                   </Button>
                 </TooltipTrigger>
-                <TooltipContent>{isDark ? 'Light mode' : 'Dark mode'}</TooltipContent>
+                <TooltipContent>
+                  Theme: {settings.theme} ({effectiveTheme})
+                </TooltipContent>
+              </Tooltip>
+
+              {/* Settings direct link in topbar */}
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button asChild size="icon" variant="ghost">
+                    <Link to="/settings" aria-label="Settings">
+                      <Settings size={17} />
+                    </Link>
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>Settings</TooltipContent>
               </Tooltip>
 
               <Tooltip>

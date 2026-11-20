@@ -14,6 +14,8 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AppShell } from '@/components/layout/app-shell';
 import { MotionConfig } from 'framer-motion';
+import { SettingsProvider, useSettings } from '@/context/SettingsContext';
+import { Toaster } from '@/components/ui/sonner';
 
 function NotFoundComponent() {
   return (
@@ -119,13 +121,29 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+function MotionAndShellWrapper({ children }: { children: ReactNode }) {
+  const { settings } = useSettings();
+  const reducedMotionSetting = settings.reduceAnimations ? 'always' : 'user';
+
+  return (
+    <MotionConfig reducedMotion={reducedMotionSetting}>
+      <AppShell>{children}</AppShell>
+      <Toaster position="top-right" richColors />
+    </MotionConfig>
+  );
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <MotionConfig reducedMotion="user"><AppShell><Outlet /></AppShell></MotionConfig>
+      <SettingsProvider>
+        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+        <MotionAndShellWrapper>
+          <Outlet />
+        </MotionAndShellWrapper>
+      </SettingsProvider>
     </QueryClientProvider>
   );
 }

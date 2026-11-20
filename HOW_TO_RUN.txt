@@ -1,0 +1,100 @@
+================================================================================
+          MEDIVISION AI - HOW TO START FRONTEND AND BACKEND
+================================================================================
+
+This guide explains how to start the FastAPI backend server and the React + Vite
+frontend application for MediVision AI on your local machine.
+
+--------------------------------------------------------------------------------
+PREREQUISITES
+--------------------------------------------------------------------------------
+1. Python: Python 3.10+ (Python 3.11 recommended)
+2. Node.js & npm: Node.js 18+ / 20+
+3. Trained Model:
+   Ensure the trained ResNet50 model file exists at:
+   models/ResNet50_final.keras
+
+--------------------------------------------------------------------------------
+METHOD 1: RUNNING MANUALLY (RECOMMENDED)
+--------------------------------------------------------------------------------
+You need two separate terminal windows (PowerShell or Command Prompt).
+
+STEP 1: START THE BACKEND (FastAPI)
+-----------------------------------
+1. Open Terminal 1.
+2. Navigate to the project root directory:
+   cd "d:\work\college work\others\projects\MediVision AI"
+
+3. (Optional) If using a virtual environment:
+   # Windows PowerShell:
+   .\.venv\Scripts\Activate.ps1
+   # Or Command Prompt:
+   .\.venv\Scripts\activate.bat
+
+4. Ensure required Python packages are installed:
+   pip install -r requirements.txt
+
+5. Start the FastAPI server using uvicorn:
+   python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
+
+   Note: On startup, TensorFlow will load and cache the ResNet50 model.
+   Wait until you see:
+   "INFO:medivision:ResNet50 model loaded successfully."
+   "INFO: Uvicorn running on http://127.0.0.1:8000"
+
+6. Backend URLs:
+   - Server Base: http://127.0.0.1:8000
+   - Health Check: http://127.0.0.1:8000/api/health
+   - Swagger Interactive API Docs: http://127.0.0.1:8000/docs
+   - ReDoc: http://127.0.0.1:8000/redoc
+
+
+STEP 2: START THE FRONTEND (React + Vite + TanStack)
+---------------------------------------------------
+1. Open Terminal 2.
+2. Navigate into the frontend folder:
+   cd "d:\work\college work\others\projects\MediVision AI\frontend"
+
+3. Install frontend dependencies (only needed the first time or if updated):
+   npm install
+
+4. Start the Vite development server:
+   npm run dev
+
+5. Frontend URLs:
+   - Web Application: http://localhost:8080/ (or http://localhost:5173/)
+   - The frontend communicates with the backend via VITE_API_BASE_URL
+     defined in frontend/.env (default: http://localhost:8000).
+
+--------------------------------------------------------------------------------
+METHOD 2: QUICK ONE-LINE COMMANDS (POWERSHELL)
+--------------------------------------------------------------------------------
+- Backend:
+  python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
+
+- Frontend:
+  cd frontend; npm run dev
+
+--------------------------------------------------------------------------------
+TROUBLESHOOTING & COMMON ISSUES
+--------------------------------------------------------------------------------
+1. "No module named uvicorn":
+   Make sure you are using the Python environment where the dependencies
+   are installed, or run:
+   pip install -r requirements.txt
+
+2. "Model file not found":
+   Verify that models/ResNet50_final.keras is present in the project root.
+   If the model weights are not loaded, /api/health will report "degraded".
+
+3. Port Conflicts:
+   - If port 8000 is in use, you can specify another port:
+     python -m uvicorn app.main:app --port 8001
+     (Remember to update VITE_API_BASE_URL in frontend/.env accordingly).
+   - If port 8080/5173 is in use, Vite will automatically switch to the next
+     available port and display it in the terminal.
+
+4. Stopping the Servers:
+   Press Ctrl + C in the respective terminal window.
+================================================================================
+

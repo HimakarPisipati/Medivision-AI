@@ -382,13 +382,23 @@ async def generate_report(
     inf_time_ms = pred_data.get("inference_time_ms", 50.0)
     inf_time_sec = float(inf_time_ms) / 1000.0
 
+    gradcam_info = pred_data.get("gradcam")
+    gradcam_overlay = None
+    if isinstance(gradcam_info, dict):
+        gradcam_overlay = gradcam_info.get("overlay_url") or gradcam_info.get("heatmap_url")
+
+    patient_id = pred_data.get("patient_id")
+
     try:
         pdf_bytes = generate_pdf_report(
             image_file=io.BytesIO(file_bytes),
             predicted_class=predicted_class,
             confidence=conf_pct,
             probabilities=prob_list,
-            inference_time=inf_time_sec
+            inference_time=inf_time_sec,
+            gradcam_overlay=gradcam_overlay,
+            analysis_id=analysis_id or pred_data.get("analysis_id"),
+            patient_id=patient_id
         )
     except Exception as e:
         logger.error(f"Error generating PDF report: {e}", exc_info=True)

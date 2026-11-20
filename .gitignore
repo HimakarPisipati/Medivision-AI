@@ -11,20 +11,29 @@ venv.bak/
 __pycache__/
 *.py[cod]
 *$py.class
+*.pytest_cache/
 
-# Data & Models (Excluded due to size limits)
+# Data & Models (Excluded due to repository size limits)
 dataset/
-models/
-*.keras
-*.h5
-*.hdf5
-*.pt
-*.pth
+models/*.keras
+models/*.h5
+models/*.hdf5
+models/*.pt
+models/*.pth
+!models/README.md
 
-# Streamlit
+# Temporary and test artifacts
+*.pdf
+!MediVision-Normal-48.pdf
+!MediVision-Normal-Redesigned-Sample.pdf
+temp_*.png
+temp_*.jpg
+*.log
+
+# Streamlit legacy caches
 .streamlit/
 
-# Node / Frontend
+# Node / Frontend builds & caches
 node_modules/
 frontend/node_modules/
 dist/
