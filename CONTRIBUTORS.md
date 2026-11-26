@@ -16,21 +16,7 @@ MediVision AI – AI-Powered Chest X-Ray Disease Detection System is developed a
   - React frontend architecture, Settings context, and state persistence.
 - **Profiles:**
   - **GitHub:** [https://github.com/HimakarPisipati](https://github.com/HimakarPisipati)
-  - **LinkedIn:** [Add LinkedIn Profile URL]
-  - **Portfolio:** [Add Portfolio URL]
-
----
-
-### 2. PARTH PATHAK
-- **Role:** Computer Vision / AI & ML / Project Development
-- **Focus Areas:**
-  - Medical image preprocessing and ImageNet normalization workflows.
-  - Deep learning model evaluation and cross-architecture benchmark analysis (ResNet50, Xception, MobileNetV2, DenseNet121, EfficientNetB0).
-  - Confusion matrix derivation, per-class metric computation, and ROC-AUC evaluation.
-  - Technical documentation, experimental reporting, and dataset validation.
-- **Profiles:**
-  - **GitHub:** [Add GitHub Profile URL]
-  - **LinkedIn:** [Add LinkedIn Profile URL]
+  - **LinkedIn:** [https://www.linkedin.com/in/pisipatihimakar](https://www.linkedin.com/in/pisipatihimakar)
   - **Portfolio:** [Add Portfolio URL]
 
 ---

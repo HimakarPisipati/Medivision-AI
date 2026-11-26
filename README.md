@@ -306,8 +306,7 @@ MediVision AI is engineered and maintained by:
 
 1. **P.V.S.R.S.HIMAKAR** — Computer Vision / AI & ML / Project Development
    - [GitHub Profile](https://github.com/HimakarPisipati)
-2. **PARTH PATHAK** — Computer Vision / AI & ML / Project Development
-   - *Profile links can be updated in [`frontend/src/config/developers.ts`](frontend/src/config/developers.ts).*
+   - [LinkedIn Profile](https://www.linkedin.com/in/pisipatihimakar)
 
 See [`CONTRIBUTORS.md`](CONTRIBUTORS.md) for full profile details.
 

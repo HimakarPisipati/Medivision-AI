@@ -14,14 +14,10 @@ export interface DeveloperProfile {
 }
 
 /**
- * Developer Profiles Configuration
+ * Developer Profile Configuration
  * 
- * Developer names appear exactly as required:
- * 1. P.V.S.R.S.HIMAKAR
- * 2. PARTH PATHAK
- * 
- * Note on links: If an actual URL has not been supplied or confirmed,
- * leave it empty or undefined so that broken or unverified links are not rendered.
+ * Primary Developer:
+ * P.V.S.R.S.HIMAKAR
  */
 export const DEVELOPERS: DeveloperProfile[] = [
   {
@@ -33,24 +29,9 @@ export const DEVELOPERS: DeveloperProfile[] = [
       'Focusing on deep learning architecture development, model optimization, transfer learning workflows, and intelligent clinical decision-support system engineering.',
     links: {
       github: 'https://github.com/HimakarPisipati',
-      linkedin: '', // Add LinkedIn URL when available
-      portfolio: '', // Add Portfolio URL when available
-      other: '',
-    },
-  },
-  {
-    id: 'parth',
-    name: 'PARTH PATHAK',
-    role: 'Computer Vision / AI & ML / Project Development',
-    initials: 'PP',
-    description:
-      'Specializing in convolutional neural networks, computer vision pipelines, medical image preprocessing, model benchmarking, and full-stack AI application integration.',
-    links: {
-      github: '', // Add Parth's GitHub URL when available
-      linkedin: '', // Add LinkedIn URL when available
+      linkedin: 'https://www.linkedin.com/in/pisipatihimakar',
       portfolio: '', // Add Portfolio URL when available
       other: '',
     },
   },
 ];
-

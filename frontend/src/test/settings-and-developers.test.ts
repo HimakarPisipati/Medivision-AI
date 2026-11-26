@@ -57,15 +57,14 @@ describe('Settings Storage & Preferences Utility', () => {
 });
 
 describe('Developer Profiles Configuration', () => {
-  it('contains exactly two developer profiles with precise names', () => {
-    expect(DEVELOPERS).toHaveLength(2);
+  it('contains developer profile with precise name and LinkedIn URL', () => {
+    expect(DEVELOPERS).toHaveLength(1);
     expect(DEVELOPERS[0].name).toBe('P.V.S.R.S.HIMAKAR');
-    expect(DEVELOPERS[1].name).toBe('PARTH PATHAK');
+    expect(DEVELOPERS[0].links.linkedin).toBe('https://www.linkedin.com/in/pisipatihimakar');
   });
 
   it('provides required professional roles', () => {
     expect(DEVELOPERS[0].role).toContain('Computer Vision');
-    expect(DEVELOPERS[1].role).toContain('Computer Vision');
   });
 
   it('has valid non-broken links configuration structure', () => {

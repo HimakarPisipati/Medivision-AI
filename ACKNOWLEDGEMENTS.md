@@ -27,9 +27,8 @@ We also thank the academic evaluation committee and faculty members of the depar
 MediVision AI was conceived, designed, engineered, and evaluated by:
 
 1. **P.V.S.R.S.HIMAKAR** — Computer Vision / AI & ML / Project Development
-2. **PARTH PATHAK** — Computer Vision / AI & ML / Project Development
 
-Together, we collaborated on data preprocessing, convolutional neural network fine-tuning, benchmark evaluation, FastAPI backend services, ReportLab PDF generation, and responsive React frontend development.
+Responsible for data preprocessing, convolutional neural network fine-tuning, benchmark evaluation, FastAPI backend services, ReportLab PDF generation, and responsive React frontend development.
 
 ---
 
